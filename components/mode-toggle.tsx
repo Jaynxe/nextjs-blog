@@ -1,27 +1,28 @@
-"use client"
+"use client";
 
-import { useTheme } from "next-themes"
-import { useEffect, useState } from "react"
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 export function ModeToggle() {
-  const { setTheme, theme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const { setTheme, theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    setMounted(true);
+  }, []);
 
-  if (!mounted) return null
+  if (!mounted) return null;
 
   return (
     <div
       className={`w-12 h-6 flex items-center bg-gray-300 dark:bg-gray-700 rounded-full cursor-pointer transition-all duration-300`}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      style={{ userSelect: 'none' }}
+      style={{ userSelect: "none" }}
     >
       <div
-        className={`w-5 h-5 bg-white dark:bg-black rounded-full flex items-center justify-center transition-transform duration-300 transform ${theme === "dark" ? "translate-x-6" : "translate-x-1"
-          }`}
+        className={`w-5 h-5 bg-white dark:bg-black rounded-full flex items-center justify-center transition-transform duration-300 transform ${
+          theme === "dark" ? "translate-x-6" : "translate-x-1"
+        }`}
       >
         {theme === "dark" ? (
           <svg
@@ -30,7 +31,8 @@ export function ModeToggle() {
             viewBox="0 0 24 24"
             strokeWidth={1.5}
             stroke="currentColor"
-            className="w-4 h-4">
+            className="w-4 h-4"
+          >
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -44,7 +46,8 @@ export function ModeToggle() {
             viewBox="0 0 24 24"
             strokeWidth={1.5}
             stroke="currentColor"
-            className="w-4 h-4">
+            className="w-4 h-4"
+          >
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -54,5 +57,5 @@ export function ModeToggle() {
         )}
       </div>
     </div>
-  )
+  );
 }

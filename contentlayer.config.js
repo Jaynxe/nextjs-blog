@@ -1,4 +1,5 @@
 import { defineDocumentType, makeSource } from "contentlayer/source-files"
+import rehypePrettyCode from "rehype-pretty-code"
 
 /** @type {import('contentlayer/source-files').ComputedFields} */
 const computedFields = {
@@ -48,7 +49,29 @@ export const Post = defineDocumentType(() => ({
   computedFields,
 }))
 
+/** @type {import('rehype-pretty-code').Options} */
+const rehypePrettyCodeOptions = {
+  theme: {
+    dark: 'github-dark',
+    light: 'github-light'
+  },
+  onVisitLine(node) {
+    if (node.children.length === 0) {
+      node.children = [{ type: 'text', value: ' ' }]
+    }
+  },
+  onVisitHighlightedLine(node) {
+    node.properties.className = ['highlighted']
+  },
+  onVisitHighlightedWord(node) {
+    node.properties.className = ['highlighted-word']
+  },
+}
+
 export default makeSource({
   contentDirPath: "./content",
   documentTypes: [Post, Page],
+  mdx: {
+    rehypePlugins: [[rehypePrettyCode, rehypePrettyCodeOptions]],
+  },
 })

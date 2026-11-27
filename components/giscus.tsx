@@ -1,5 +1,5 @@
-'use client'
-import Giscus from '@giscus/react';
+"use client";
+import Giscus from "@giscus/react";
 import { useTheme } from "next-themes";
 
 export default function GiscusComponent() {
@@ -18,7 +18,7 @@ export default function GiscusComponent() {
       emitMetadata="0"
       inputPosition="bottom"
       // 动态设置主题
-      theme={theme === "dark" ? "dark" : "light"} 
+      theme={theme === "dark" ? "dark" : "light"}
       lang="zh-CN"
       loading="lazy"
     />

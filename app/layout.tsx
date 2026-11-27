@@ -15,8 +15,10 @@ export const metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`antialiased min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 ${inter.className}`}>
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`antialiased min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 ${inter.className}`}
+      >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="max-w-2xl mx-auto py-10 px-4">
             <header>
@@ -26,7 +28,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <footer className="mt-10 text-sm text-center text-gray-500">
               <RuntimeDisplay />
               <div className="mt-2">
-                <p>&copy; {new Date().getFullYear()} <span className="font-bold">Jaynxe</span>. All rights reserved.</p>
+                <p>
+                  &copy; {new Date().getFullYear()}{" "}
+                  <span className="font-bold">Jaynxe</span>. All rights
+                  reserved.
+                </p>
               </div>
             </footer>
             <Analytics />
