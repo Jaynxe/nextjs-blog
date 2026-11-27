@@ -19,7 +19,7 @@ export default function Navigation() {
               : "text-gray-400 dark:text-gray-400"
           } hover:text-black dark:hover:text-white transition-colors`}
         >
-          Home
+          首页
         </Link>
         <Link
           href="/about"
@@ -29,7 +29,7 @@ export default function Navigation() {
               : "text-gray-400 dark:text-gray-400"
           } hover:text-black dark:hover:text-white transition-colors`}
         >
-          About
+          关于
         </Link>
       </nav>
     </div>
